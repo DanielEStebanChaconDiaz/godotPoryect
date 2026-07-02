@@ -1,0 +1,106 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/menus/CharacterCreationMenu.gd" id="1"]
+
+[node name="CharacterCreationMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.06, 0.05, 0.08, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxRoot" type="VBoxContainer" parent="Margin"]
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="Margin/VBoxRoot"]
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+text = "¿Quién quieres ser?"
+
+[node name="HBox" type="HBoxContainer" parent="Margin/VBoxRoot"]
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="RacePanel" type="PanelContainer" parent="Margin/VBoxRoot/HBox"]
+size_flags_horizontal = 3
+
+[node name="RaceMargin" type="MarginContainer" parent="Margin/VBoxRoot/HBox/RacePanel"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="RaceVBox" type="VBoxContainer" parent="Margin/VBoxRoot/HBox/RacePanel/RaceMargin"]
+theme_override_constants/separation = 6
+
+[node name="RaceTitleLabel" type="Label" parent="Margin/VBoxRoot/HBox/RacePanel/RaceMargin/RaceVBox"]
+theme_override_font_sizes/font_size = 15
+text = "RAZA"
+
+[node name="RaceList" type="VBoxContainer" parent="Margin/VBoxRoot/HBox/RacePanel/RaceMargin/RaceVBox"]
+theme_override_constants/separation = 4
+
+[node name="PreviewPanel" type="PanelContainer" parent="Margin/VBoxRoot/HBox"]
+custom_minimum_size = Vector2(260, 0)
+
+[node name="PreviewMargin" type="MarginContainer" parent="Margin/VBoxRoot/HBox/PreviewPanel"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PreviewVBox" type="VBoxContainer" parent="Margin/VBoxRoot/HBox/PreviewPanel/PreviewMargin"]
+theme_override_constants/separation = 10
+
+[node name="PreviewTexture" type="TextureRect" parent="Margin/VBoxRoot/HBox/PreviewPanel/PreviewMargin/PreviewVBox"]
+custom_minimum_size = Vector2(140, 140)
+size_flags_horizontal = 4
+stretch_mode = 5
+
+[node name="PreviewNameLabel" type="Label" parent="Margin/VBoxRoot/HBox/PreviewPanel/PreviewMargin/PreviewVBox"]
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Elige raza y clase"
+
+[node name="DescLabel" type="Label" parent="Margin/VBoxRoot/HBox/PreviewPanel/PreviewMargin/PreviewVBox"]
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="ClassPanel" type="PanelContainer" parent="Margin/VBoxRoot/HBox"]
+size_flags_horizontal = 3
+
+[node name="ClassMargin" type="MarginContainer" parent="Margin/VBoxRoot/HBox/ClassPanel"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="ClassVBox" type="VBoxContainer" parent="Margin/VBoxRoot/HBox/ClassPanel/ClassMargin"]
+theme_override_constants/separation = 6
+
+[node name="ClassTitleLabel" type="Label" parent="Margin/VBoxRoot/HBox/ClassPanel/ClassMargin/ClassVBox"]
+theme_override_font_sizes/font_size = 15
+text = "CLASE"
+
+[node name="ClassList" type="VBoxContainer" parent="Margin/VBoxRoot/HBox/ClassPanel/ClassMargin/ClassVBox"]
+theme_override_constants/separation = 4
+
+[node name="ConfirmButton" type="Button" parent="Margin/VBoxRoot"]
+custom_minimum_size = Vector2(220, 46)
+size_flags_horizontal = 4
+text = "Comenzar"

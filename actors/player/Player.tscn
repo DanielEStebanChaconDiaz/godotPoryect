@@ -1,0 +1,99 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://actors/player/Player.gd" id="1"]
+[ext_resource type="Script" path="res://combat/hitboxes/HitboxManager.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/stats/PlayerStats.tres" id="3"]
+[ext_resource type="SpriteFrames" path="res://actors/player/PlayerFrames.tres" id="4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(20, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox_v"]
+size = Vector2(16, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox_h"]
+size = Vector2(12, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 22.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1")
+stats = ExtResource("3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+sprite_frames = ExtResource("4")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+current = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="HitboxManager" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="HitboxUp" type="Area2D" parent="HitboxManager"]
+collision_layer = 2
+collision_mask = 4
+monitoring = false
+position = Vector2(0, -18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxManager/HitboxUp"]
+shape = SubResource("RectangleShape2D_hitbox_v")
+
+[node name="HitboxDown" type="Area2D" parent="HitboxManager"]
+collision_layer = 2
+collision_mask = 4
+monitoring = false
+position = Vector2(0, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxManager/HitboxDown"]
+shape = SubResource("RectangleShape2D_hitbox_v")
+
+[node name="HitboxLeft" type="Area2D" parent="HitboxManager"]
+collision_layer = 2
+collision_mask = 4
+monitoring = false
+position = Vector2(-18, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxManager/HitboxLeft"]
+shape = SubResource("RectangleShape2D_hitbox_h")
+
+[node name="HitboxRight" type="Area2D" parent="HitboxManager"]
+collision_layer = 2
+collision_mask = 4
+monitoring = false
+position = Vector2(18, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxManager/HitboxRight"]
+shape = SubResource("RectangleShape2D_hitbox_h")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 16
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_interact")

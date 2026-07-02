@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://world/maps/CastleGrounds.gd" id="0"]
+[ext_resource type="PackedScene" path="res://actors/player/Player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://ui/hud/HUD.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://ui/menus/InventoryMenu.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://ui/kingdoms/KingdomsListMenu.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://ui/kingdoms/KingdomOverviewMenu.tscn" id="6"]
+
+[node name="CastleGrounds" type="Node2D"]
+script = ExtResource("0")
+
+[node name="BiomeTint" type="CanvasModulate" parent="."]
+color = Color(1, 1, 1, 1)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(128, 288)
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+
+[node name="InventoryMenu" parent="." instance=ExtResource("4")]
+
+[node name="KingdomsListMenu" parent="." instance=ExtResource("5")]
+
+[node name="KingdomOverviewMenu" parent="." instance=ExtResource("6")]
+
+[node name="WakeLayer" type="CanvasLayer" parent="."]
+
+[node name="WakeLabel" type="Label" parent="WakeLayer"]
+anchor_left = 0.5
+anchor_top = 0.15
+anchor_right = 0.5
+anchor_bottom = 0.15
+offset_left = -260.0
+offset_right = 260.0
+offset_top = -30.0
+offset_bottom = 30.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""

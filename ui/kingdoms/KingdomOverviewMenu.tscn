@@ -1,0 +1,61 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/kingdoms/KingdomOverviewMenu.gd" id="1"]
+
+[node name="KingdomOverviewMenu" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Center" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(480, 520)
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+theme_override_constants/separation = 8
+
+[node name="KingdomSelector" type="OptionButton" parent="Center/Panel/Margin/VBox"]
+visible = false
+
+[node name="KingdomLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+text = "Tu Reino"
+
+[node name="TerritoryLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_override_font_sizes/font_size = 13
+text = "Aldeas bajo tu corona:"
+
+[node name="TerritoryList" type="VBoxContainer" parent="Center/Panel/Margin/VBox"]
+theme_override_constants/separation = 2
+
+[node name="RosterLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+theme_override_font_sizes/font_size = 13
+text = "Escolta (comandantes nombrables):"
+
+[node name="RosterList" type="VBoxContainer" parent="Center/Panel/Margin/VBox"]
+theme_override_constants/separation = 3
+
+[node name="RecruitRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+
+[node name="RecruitButton" type="Button" parent="Center/Panel/Margin/VBox/RecruitRow"]
+size_flags_horizontal = 3
+text = "Reclutar (0/12)"
+
+[node name="ButtonsRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+theme_override_constants/separation = 8
+
+[node name="WarButton" type="Button" parent="Center/Panel/Margin/VBox/ButtonsRow"]
+size_flags_horizontal = 3
+text = "Declarar guerra"
+
+[node name="RivalList" type="VBoxContainer" parent="Center/Panel/Margin/VBox"]
+theme_override_constants/separation = 4
